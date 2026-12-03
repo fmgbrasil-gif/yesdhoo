@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import {
-  BarChart3, Monitor, Film, Layers, Sparkles, Rss, Megaphone, Wrench, Users, FileBarChart, UserCog, Bell, Moon, Sun, LogOut, Menu, X, Star, Camera, PanelLeftClose, Wallet, Building2, Crown, PanelLeftOpen, Network, Receipt, Landmark, HandCoins, Smartphone, KeyRound, FileVideo, CalendarClock, ChevronDown, BookOpen, FileSignature,
+  BarChart3, Monitor, Film, Layers, Sparkles, Rss, Megaphone, Wrench, Users, FileBarChart, UserCog, Bell, Moon, Sun, LogOut, Menu, X, Star, Camera, PanelLeftClose, Wallet, Building2, Crown, PanelLeftOpen, Network, Receipt, Landmark, HandCoins, Smartphone, KeyRound, FileVideo, CalendarClock, ChevronDown, BookOpen, FileSignature, Building,
 } from 'lucide-react';
 import { Logo } from './Logo';
 import { Avatar } from './basic';
@@ -45,6 +45,7 @@ const NAV = [
   { href: '/receber', label: 'Contas a receber', icon: HandCoins, admin: true },
   { href: '/pagar', label: 'Contas a pagar', icon: Receipt, admin: true },
   { href: '/caixa', label: 'Caixa e contas', icon: Landmark, admin: true },
+  { href: '/bancos', label: 'Bancos', icon: Building, admin: true },
   { href: '/relatorios', label: 'Relatório de exibições', icon: FileBarChart },
   { href: '/folder', label: 'Folder promocional', icon: BookOpen, admin: true },
   { href: '/usuarios', label: 'Usuários', icon: UserCog, admin: true },
