@@ -9,6 +9,7 @@ import { Avatar, Empty, PageHeader, Pagination, StatusDot, pageParams } from '@/
 import { ActionForm, Modal } from '@/components/ui';
 import { ScreenFields } from '@/components/ScreenForm';
 import { createScreen } from './actions';
+import { DeviceCell } from '@/components/DeviceCell';
 
 export default async function TelasPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const sp = await searchParams;
@@ -63,8 +64,8 @@ export default async function TelasPage({ searchParams }: { searchParams: Promis
         </div>
         {rows.length === 0 ? <Empty /> : (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[720px]">
-              <thead className="border-b border-ink-100 dark:border-ink-700"><tr><th className="th">Tela</th><th className="th">Disponibilidade</th><th className="th">Playlist</th><th className="th">Última comunicação</th><th className="th text-right">Ações</th></tr></thead>
+            <table className="w-full min-w-[900px]">
+              <thead className="border-b border-ink-100 dark:border-ink-700"><tr><th className="th">Tela</th><th className="th">Disponibilidade</th><th className="th">Aparelho (TV box)</th><th className="th">Playlist</th><th className="th">Última comunicação</th><th className="th text-right">Ações</th></tr></thead>
               <tbody className="divide-y divide-ink-100 dark:divide-ink-700">
                 {rows.map((s) => {
                   const on = isOnline(s.lastSeenAt);
@@ -81,6 +82,7 @@ export default async function TelasPage({ searchParams }: { searchParams: Promis
                           ? <span className={`badge ${on ? 'bg-emerald-100 text-emerald-700' : 'bg-ink-100 text-ink-500 dark:bg-ink-700 dark:text-ink-200'}`}><StatusDot online={on} /> {on ? 'Online' : 'Offline'}</span>
                           : <span className="badge bg-brand-100 text-brand-700">Aguardando pareamento · {s.pairingCode}</span>}
                       </td>
+                      <td className="td"><DeviceCell deviceInfo={s.deviceInfo} paired={!!s.deviceToken} /></td>
                       <td className="td">
                         <span className="font-semibold">{s._count.items}</span> <span className="text-ink-400">conteúdos</span>
                         {s.deviceToken && <span className="block text-xs text-ink-400">{s.syncedVersion >= s.playlistVersion ? 'Sincronizada' : 'Aguardando sincronização'}</span>}

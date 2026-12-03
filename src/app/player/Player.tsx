@@ -277,11 +277,15 @@ function Pairing({ onPaired }: { onPaired: (token: string) => void }) {
 async function deviceInfo() {
   const ua = navigator.userAgent;
   const est = await navigator.storage?.estimate?.().catch(() => undefined);
+  // app 1.8+: "YesDoohDevice[fabricante;modelo;versao do Android]"
+  const dev = /YesDoohDevice\[([^;\]]*);([^;\]]*);([^\]]*)\]/.exec(ua);
+  const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
   return {
-    model: /Android[^;]*;\s*([^)]+?)\s*(Build|\))/.exec(ua)?.[1] ?? navigator.platform ?? 'Navegador',
-    os: /(Android [\d.]+|Windows NT [\d.]+|Mac OS X [\d_]+|CrOS|Linux|Tizen [\d.]+|Web0S)/.exec(ua)?.[1] ?? 'Desconhecido',
+    model: dev ? `${cap(dev[1])} ${dev[2]}`.trim() : /Android[^;]*;\s*([^)]+?)\s*(Build|\))/.exec(ua)?.[1] ?? navigator.platform ?? 'Navegador',
+    os: dev ? `Android ${dev[3]}` : /(Android [\d.]+|Windows NT [\d.]+|Mac OS X [\d_]+|CrOS|Linux|Tizen [\d.]+|Web0S)/.exec(ua)?.[1] ?? 'Desconhecido',
     app: /YesDoohPlayer\/[\d.]+/.test(ua) ? `App Android ${/YesDoohPlayer\/([\d.]+)/.exec(ua)![1]} · ${/Chrome\/[\d.]+/.exec(ua)?.[0] ?? 'WebView'}` : `${/(Chrome|Firefox|Safari|Edg)\/[\d.]+/.exec(ua)?.[0] ?? 'Navegador'} · player web`,
-    resolution: `${screen.width}×${screen.height}`,
+    // resolucao real do aparelho (pixels da tela, nao os da pagina)
+    resolution: `${Math.round(screen.width * (devicePixelRatio || 1))}×${Math.round(screen.height * (devicePixelRatio || 1))}`,
     storageUsed: est?.usage ?? 0,
   };
 }

@@ -140,7 +140,9 @@ public class MainActivity extends Activity {
         s.setDatabaseEnabled(true);
         s.setMediaPlaybackRequiresUserGesture(false);      // videos comecam sozinhos, com som
         s.setMixedContentMode(WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE);
-        s.setUserAgentString(s.getUserAgentString() + " YesDoohPlayer/" + appVersion());
+        // fabricante, modelo e versao do Android do TV box: o painel mostra em Minhas telas
+        String dev = (Build.MANUFACTURER + ";" + Build.MODEL + ";" + Build.VERSION.RELEASE).replaceAll("[\\[\\]]", "");
+        s.setUserAgentString(s.getUserAgentString() + " YesDoohPlayer/" + appVersion() + " YesDoohDevice[" + dev + "]");
         CookieManager.getInstance().setAcceptCookie(true);
 
         // sem o icone de "play" cinza que o Android desenha antes de cada video comecar
